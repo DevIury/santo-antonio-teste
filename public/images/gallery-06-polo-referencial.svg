@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#158292;stop-opacity:1"/>
+      <stop offset="100%" style="stop-color:#065462;stop-opacity:1"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <g transform="translate(400,210)" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="1.5">
+    <rect x="-130" y="-50" width="100" height="80" rx="4"/>
+    <rect x="-20" y="-70" width="40" height="100" rx="4"/>
+    <rect x="30" y="-40" width="100" height="70" rx="4"/>
+    <circle cx="-80" cy="-65" r="10"/>
+    <path d="M-85,-65 L-75,-65 M-80,-70 L-80,-60"/>
+    <circle cx="80" cy="-55" r="8"/>
+    <path d="M75,-58 Q80,-48 85,-58"/>
+    <line x1="-130" y1="40" x2="130" y2="40"/>
+  </g>
+  <text x="400" y="400" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-family="Georgia,serif" font-size="15" font-style="italic">Polo Referencial de Saúde — Atualidade</text>
+  <rect x="20" y="20" width="760" height="460" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="2" rx="4"/>
+</svg>

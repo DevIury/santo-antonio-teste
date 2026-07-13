@@ -1,0 +1,370 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+
+const featured = {
+  year: '1866',
+  title: 'Fundação da Santa Casa de Misericórdia',
+  description: 'Em 16 de setembro de 1866, é fundada a Santa Casa de Misericórdia e Hospital de Caridade, marcando o início de mais de um século de assistência à saúde em Curvelo.',
+    image: '/images/HSA-30-2.avif',
+};
+
+const eras = [
+  {
+    period: 'Década de 1920',
+    title: 'As Primeiras Construções',
+    description: 'As primeiras edificações do Hospital tomam forma, expandindo a capacidade de atendimento à comunidade curveloana.',
+    image: '/images/foto-1920.avif',
+  },
+  {
+    period: 'Década de 1930',
+    title: 'Antiga Fachada',
+    description: 'A fachada principal do Hospital ganha traços clássicos, refletindo a arquitetura da época.',
+    image: '/images/foto-1930.avif',
+  },
+  {
+    period: '1946',
+    title: 'Nova Identidade',
+    description: 'A instituição passa a denominar-se Hospital Santo Antônio do Curvelo, consolidando sua identidade na região.',
+    image: '/images/foto-1946.avif',
+  },
+  {
+    period: 'Década de 1950',
+    title: 'Salas de Atendimento',
+    description: 'Novas salas de consulta e atendimento são inauguradas, modernizando a infraestrutura hospitalar.',
+    image: '/images/Quadro-5.avif',
+  },
+  {
+    period: 'Década de 1960',
+    title: 'Equipe Médica',
+    description: 'Os profissionais de saúde que dedicaram suas vidas ao cuidado da comunidade curveloana.',
+    image: '/images/HSA-2.avif',
+  },
+  {
+    period: '1972',
+    title: 'Reconhecimento Público',
+    description: 'Decretada de Utilidade Pública Federal pelo Decreto nº 70881, reforçando seu papel social.',
+    image: '/images/FOTO-ORIGINAL.avif',
+  },
+  {
+    period: 'Década de 1970',
+    title: 'Enfermaria e Leitos',
+    description: 'Expansão da capacidade de internação com novas enfermarias e leitos para atender a crescente demanda.',
+    image: '/images/HSA-1.avif',
+  },
+  {
+    period: 'Década de 1980',
+    title: 'Recepção e Triagem',
+    description: 'Modernização dos processos de recepção e triagem para melhorar a experiência dos pacientes.',
+    image: '/images/Imagem-14.avif',
+  },
+  {
+    period: '1985',
+    title: 'Inauguração da Nova Ala',
+    description: 'Inauguração de uma nova ala do Hospital, ampliando significativamente a capacidade de atendimento.',
+    image: '/images/HSA-11.avif',
+  },
+  {
+    period: 'Década de 1990',
+    title: 'Modernização',
+    description: 'Início de uma nova era com modernização dos equipamentos médicos e expansão dos serviços.',
+    image: '/images/HSA-14-1.avif',
+  },
+  {
+    period: 'Década de 2000',
+    title: 'Centro Cirúrgico',
+    description: 'Inauguração do novo centro cirúrgico com tecnologia de ponta para procedimentos complexos.',
+    image: '/images/hero-hospital.jpg',
+  },
+  {
+    period: '2020',
+    title: 'Complexo Hospitalar Moderno',
+    description: 'O Hospital Santo Antônio se consolida como um dos maiores complexos hospitalares da região.',
+    image: '/images/Fachada-2.avif',
+  },
+  {
+    period: 'Hoje',
+    title: 'Polo Referencial de Saúde',
+    description: 'Referência em atendimento à saúde com mais de 30 municípios atendidos e população de aproximadamente 400.000 habitantes.',
+    image: '/images/Fachada-2.avif',
+  },
+  {
+    period: '150+ Anos',
+    title: 'Legado e Tradição',
+    description: 'Mais de 150 anos de história, acolhimento e compromisso com a vida da comunidade curveloana.',
+  image: '/images/HSA-30-2.avif',
+  },
+];
+---
+
+<BaseLayout title="Histórico" description="Conheça a história do Hospital Santo Antônio de Curvelo/MG — mais de 150 anos cuidando da vida." currentPath="/historico">
+
+  <PageHeader
+    title="Histórico"
+    subtitle="Um acervo visual de mais de 150 anos de história"
+    badge="Acervo do Hospital"
+    badgeIcon='<svg class="w-4 h-4 md:w-5 md:h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>'
+  />
+
+  <section class="py-12 md:py-20">
+    <div class="max-w-site mx-auto px-6">
+      <div class="text-center mb-10 md:mb-10">
+        <span class="inline-block text-xs md:text-sm font-semibold text-primary tracking-[2px] uppercase mb-3 md:mb-4">Acervo</span>
+        <h2 class="text-[24px] md:text-[2rem] lg:text-[2.5rem] text-heading font-extrabold mb-2 md:mb-4">Imagens que Contam Nossa História</h2>
+        <p class="text-text text-[0.9375rem] md:text-[1.0625rem] max-w-[600px] mx-auto">Um passeio visual pelos momentos mais marcantes do Hospital Santo Antônio, desde a sua fundação até os dias atuais.</p>
+      </div>
+
+      <div class="relative overflow-hidden rounded-card shadow-[0_8px_40px_rgba(0,0,0,0.1)] mb-10 md:mb-10">
+        <div class="relative h-[280px] sm:h-[350px] md:h-[450px] overflow-hidden">
+          <img
+            src={featured.image}
+            alt={featured.title}
+            class="w-full h-full object-cover cursor-pointer"
+            data-lightbox="0"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
+        </div>
+        <div class="absolute bottom-0 left-0 right-0 p-6 md:p-8">
+          <span class="inline-block bg-primary text-white text-[0.6875rem] md:text-[0.75rem] font-bold px-3 py-1 rounded-full mb-3 md:mb-4">{featured.year}</span>
+          <h3 class="text-[20px] sm:text-[24px] md:text-[28px] font-extrabold text-white mb-2 md:mb-3">{featured.title}</h3>
+          <p class="text-white/80 text-[0.875rem] md:text-[1rem] max-w-[600px] leading-relaxed">{featured.description}</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+        {eras.slice(0, 3).map((era, i) => (
+          <div class="group bg-white rounded-card overflow-hidden shadow-[0_4px_24px_rgba(0,0,0,0.06)] hover:shadow-[0_8px_32px_rgba(21,130,146,0.12)] transition-all duration-300 hover:-translate-y-1">
+            <div class="relative h-[180px] md:h-[200px] overflow-hidden bg-gradient-to-br from-primary/5 to-primary/10">
+              <img src={era.image} alt={era.title} class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 cursor-pointer" loading="lazy" data-lightbox={i + 1} />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+              <span class="absolute top-3 left-3 bg-primary text-white text-[0.625rem] md:text-[0.6875rem] font-bold px-2.5 py-1 rounded-full">{era.period}</span>
+            </div>
+            <div class="p-6 md:p-6">
+              <h3 class="text-[1rem] md:text-[1.0625rem] font-bold text-heading mb-2">{era.title}</h3>
+              <p class="text-[0.8125rem] md:text-[0.875rem] text-text/70 leading-relaxed">{era.description}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-10 md:py-16 bg-bg-light">
+    <div class="max-w-site mx-auto px-6">
+      <div class="flex items-center gap-4 mb-8 md:mb-10">
+        <div class="w-10 h-10 md:w-12 md:h-12 bg-primary/10 rounded-full flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5 md:w-6 md:h-6 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </div>
+        <div>
+          <h2 class="text-[20px] md:text-[1.5rem] font-extrabold text-heading">Linha do Tempo</h2>
+          <p class="text-[0.8125rem] md:text-[0.9375rem] text-text/60">Clique para explorar cada época</p>
+        </div>
+      </div>
+
+      <div class="relative">
+        <div class="absolute left-4 md:left-1/2 top-0 bottom-0 w-px bg-primary/20 -translate-x-1/2 hidden md:block"></div>
+
+        <div class="space-y-6 md:space-y-0">
+          {eras.map((era, index) => (
+            <div class:list={[
+              'relative md:flex md:items-center md:gap-8 md:mb-8',
+              index % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse',
+            ]}>
+              <div class:list={[
+                'hidden md:block md:w-1/2',
+                index % 2 === 0 ? 'md:text-right' : 'md:text-left',
+              ]}>
+                <span class="inline-block bg-primary text-white text-[0.625rem] font-bold px-2.5 py-1 rounded-full mb-2">{era.period}</span>
+                <h3 class="text-[1.0625rem] font-bold text-heading mb-2">{era.title}</h3>
+                <p class="text-[0.875rem] text-text/70 leading-relaxed">{era.description}</p>
+              </div>
+
+              <div class="hidden md:flex relative z-10 w-4 h-4 bg-primary rounded-full border-4 border-white shadow shrink-0"></div>
+
+              <div class="md:w-1/2">
+                <div class="group bg-white rounded-card overflow-hidden shadow-[0_4px_24px_rgba(0,0,0,0.06)] hover:shadow-[0_8px_32px_rgba(21,130,146,0.12)] transition-all duration-300">
+                  <div class="relative h-[180px] md:h-[220px] overflow-hidden">
+                    <img src={era.image} alt={era.title} class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 cursor-pointer" loading="lazy" data-lightbox={index + 1} />
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="md:hidden mt-1">
+                <span class="inline-block bg-primary text-white text-[0.625rem] font-bold px-2.5 py-1 rounded-full mb-2">{era.period}</span>
+                <h3 class="text-[1rem] font-bold text-heading mb-2">{era.title}</h3>
+                <p class="text-[0.8125rem] text-text/70 leading-relaxed">{era.description}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-10 md:py-16">
+    <div class="max-w-site mx-auto px-6">
+      <div class="flex items-center gap-4 mb-8 md:mb-10">
+        <div class="w-10 h-10 md:w-12 md:h-12 bg-primary/10 rounded-full flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5 md:w-6 md:h-6 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+        </div>
+        <div>
+          <h2 class="text-[20px] md:text-[1.5rem] font-extrabold text-heading">Galeria Completa</h2>
+          <p class="text-[0.8125rem] md:text-[0.9375rem] text-text/60">Todas as imagens do acervo histórico</p>
+        </div>
+      </div>
+
+      <div class="columns-1 sm:columns-2 lg:columns-3 gap-6 md:gap-8">
+        {eras.map((era, index) => (
+          <div class:list={[
+            'group bg-white rounded-card overflow-hidden shadow-[0_4px_24px_rgba(0,0,0,0.06)] hover:shadow-[0_8px_32px_rgba(21,130,146,0.12)] transition-all duration-300 hover:-translate-y-1 mb-5 md:mb-6 break-inside-avoid',
+            index % 5 === 0 ? 'sm:col-span-2 lg:col-span-1' : '',
+          ]}>
+            <div class:list={[
+              'relative overflow-hidden bg-gradient-to-br from-primary/5 to-primary/10',
+              index % 3 === 0 ? 'h-[250px] md:h-[300px]' : index % 3 === 1 ? 'h-[180px] md:h-[220px]' : 'h-[200px] md:h-[250px]',
+            ]}>
+              <img src={era.image} alt={era.title} class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 cursor-pointer" loading="lazy" data-lightbox={index + 1} />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+              <span class="absolute top-3 left-3 bg-primary text-white text-[0.625rem] md:text-[0.6875rem] font-bold px-2.5 py-1 rounded-full">{era.period}</span>
+            </div>
+            <div class="p-6 md:p-6">
+              <h3 class="text-[0.9375rem] md:text-[1rem] font-bold text-heading mb-2">{era.title}</h3>
+              <p class="text-[0.8125rem] text-text/70 leading-relaxed">{era.description}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-12 md:py-20 bg-bg-light">
+    <div class="max-w-site mx-auto px-6">
+      <div class="relative overflow-hidden bg-gradient-to-br from-primary to-primary-hover rounded-card p-8 sm:p-8 md:p-20 text-center">
+        <div class="absolute inset-0 opacity-10">
+          <div class="absolute top-0 right-0 w-[200px] md:w-[300px] h-[200px] md:h-[300px] rounded-full bg-white -translate-y-1/2 translate-x-1/4"></div>
+          <div class="absolute bottom-0 left-0 w-[150px] md:w-[250px] h-[150px] md:h-[250px] rounded-full bg-white translate-y-1/2 -translate-x-1/4"></div>
+        </div>
+        <div class="relative z-10">
+          <div class="w-14 h-14 md:w-16 md:h-16 bg-white/15 rounded-full flex items-center justify-center mx-auto mb-4 md:mb-6">
+            <svg class="w-7 h-7 md:w-8 md:h-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+          </div>
+          <h2 class="text-[20px] sm:text-[24px] md:text-[28px] lg:text-[32px] font-extrabold text-white mb-2 md:mb-4">Você tem fotos antigas do Hospital?</h2>
+          <p class="text-white/80 text-sm md:text-base lg:text-lg mb-6 md:mb-8 max-w-[500px] mx-auto">Ajude-nos a preservar a história! Se você possui imagens do Hospital Santo Antônio, entre em contato conosco.</p>
+          <div class="flex flex-col sm:flex-row gap-3 md:gap-4 justify-center">
+            <a href="/contato" class="inline-block py-3 px-6 md:py-[14px] md:px-8 rounded-pill font-bold uppercase text-[0.8125rem] md:text-[0.9375rem] bg-white text-primary transition-colors hover:bg-accent hover:text-primary-hover">Fale conosco</a>
+            <a href="tel:+553837291350" class="inline-flex items-center justify-center gap-2 py-3 px-6 md:py-[14px] md:px-8 rounded-pill font-bold uppercase text-[0.8125rem] md:text-[0.9375rem] !text-white bg-white/15 border-2 border-white/30 transition-colors hover:bg-white/25 hover:border-white/50">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+              (38) 3729-1350
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</BaseLayout>
+
+<div id="lightbox" class="fixed inset-0 z-[9999] bg-black/90 hidden items-center justify-center p-6 md:p-8" role="dialog" aria-modal="true">
+  <button id="lb-close" class="absolute top-4 right-4 md:top-6 md:right-6 text-white/80 hover:text-white transition-colors z-10" aria-label="Fechar">
+    <svg class="w-8 h-8 md:w-10 md:h-10" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+  </button>
+  <button id="lb-prev" class="absolute left-2 md:left-6 top-1/2 -translate-y-1/2 text-white/80 hover:text-white transition-colors z-10 bg-white/10 rounded-full p-2 hover:bg-white/20" aria-label="Anterior">
+    <svg class="w-6 h-6 md:w-8 md:h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+  </button>
+  <button id="lb-next" class="absolute right-2 md:right-6 top-1/2 -translate-y-1/2 text-white/80 hover:text-white transition-colors z-10 bg-white/10 rounded-full p-2 hover:bg-white/20" aria-label="Próxima">
+    <svg class="w-6 h-6 md:w-8 md:h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+  </button>
+  <div class="max-w-[90vw] max-h-[85vh] flex flex-col items-center">
+    <img id="lb-img" src="" alt="" class="max-w-full max-h-[75vh] object-contain rounded-lg shadow-2xl" />
+    <div class="mb-4 text-center">
+      <span id="lb-period" class="inline-block bg-primary text-white text-xs font-bold px-3 py-1 rounded-full mb-2"></span>
+      <h3 id="lb-title" class="text-white text-lg md:text-xl font-bold"></h3>
+      <p id="lb-desc" class="text-white/70 text-sm mt-1 max-w-[600px]"></p>
+      <p id="lb-counter" class="text-white/40 text-xs mb-2"></p>
+    </div>
+  </div>
+</div>
+
+<script>
+  const lightboxImages = [
+    { src: '/images/HSA-30-2.avif', period: '1866', title: 'Fundação da Santa Casa de Misericórdia', desc: 'Em 16 de setembro de 1866, é fundada a Santa Casa de Misericórdia e Hospital de Caridade.' },
+    { src: '/images/foto-1920.avif', period: 'Década de 1920', title: 'As Primeiras Construções', desc: 'As primeiras edificações do Hospital tomam forma.' },
+    { src: '/images/foto-1930.avif', period: 'Década de 1930', title: 'Antiga Fachada', desc: 'A fachada principal do Hospital ganha traços clássicos.' },
+    { src: '/images/foto-1946.avif', period: '1946', title: 'Nova Identidade', desc: 'A instituição passa a denominar-se Hospital Santo Antônio do Curvelo.' },
+    { src: '/images/Quadro-5.avif', period: 'Década de 1950', title: 'Salas de Atendimento', desc: 'Novas salas de consulta e atendimento são inauguradas.' },
+    { src: '/images/HSA-2.avif', period: 'Década de 1960', title: 'Equipe Médica', desc: 'Os profissionais de saúde que dedicaram suas vidas ao cuidado da comunidade.' },
+    { src: '/images/FOTO-ORIGINAL.avif', period: '1972', title: 'Reconhecimento Público', desc: 'Decretada de Utilidade Pública Federal pelo Decreto nº 70881.' },
+    { src: '/images/HSA-1.avif', period: 'Década de 1970', title: 'Enfermaria e Leitos', desc: 'Expansão da capacidade de internação com novas enfermarias e leitos.' },
+    { src: '/images/Imagem-14.avif', period: 'Década de 1980', title: 'Recepção e Triagem', desc: 'Modernização dos processos de recepção e triagem.' },
+    { src: '/images/HSA-11.avif', period: '1985', title: 'Inauguração da Nova Ala', desc: 'Inauguração de uma nova ala do Hospital.' },
+    { src: '/images/HSA-14-1.avif', period: 'Década de 1990', title: 'Modernização', desc: 'Início de uma nova era com modernização dos equipamentos médicos.' },
+    { src: '/images/hero-hospital.avif', period: 'Década de 2000', title: 'Centro Cirúrgico', desc: 'Inauguração do novo centro cirúrgico com tecnologia de ponta.' },
+    { src: '/images/Fachada-2.avif', period: '2020', title: 'Complexo Hospitalar Moderno', desc: 'O Hospital Santo Antônio se consolida como um dos maiores complexos da região.' },
+  ];
+
+  let lbCurrent = 0;
+  const lb = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lb-img');
+  const lbPeriod = document.getElementById('lb-period');
+  const lbTitle = document.getElementById('lb-title');
+  const lbDesc = document.getElementById('lb-desc');
+  const lbCounter = document.getElementById('lb-counter');
+
+  function openLightbox(index) {
+    lbCurrent = index;
+    updateLightbox();
+    lb.classList.remove('hidden');
+    lb.classList.add('flex');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox() {
+    lb.classList.add('hidden');
+    lb.classList.remove('flex');
+    document.body.style.overflow = '';
+  }
+
+  function updateLightbox() {
+    const item = lightboxImages[lbCurrent];
+    lbImg.src = item.src;
+    lbImg.alt = item.title;
+    lbPeriod.textContent = item.period;
+    lbTitle.textContent = item.title;
+    lbDesc.textContent = item.desc;
+    lbCounter.textContent = `${lbCurrent + 1} / ${lightboxImages.length}`;
+  }
+
+  function prevImage() {
+    lbCurrent = (lbCurrent - 1 + lightboxImages.length) % lightboxImages.length;
+    updateLightbox();
+  }
+
+  function nextImage() {
+    lbCurrent = (lbCurrent + 1) % lightboxImages.length;
+    updateLightbox();
+  }
+
+  document.getElementById('lb-close').addEventListener('click', closeLightbox);
+  document.getElementById('lb-prev').addEventListener('click', prevImage);
+  document.getElementById('lb-next').addEventListener('click', nextImage);
+
+  lb.addEventListener('click', (e) => {
+    if (e.target === lb) closeLightbox();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (lb.classList.contains('hidden')) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowLeft') prevImage();
+    if (e.key === 'ArrowRight') nextImage();
+  });
+
+  // Add click handlers to all gallery images
+  document.querySelectorAll('[data-lightbox]').forEach((img) => {
+    img.addEventListener('click', () => {
+      const index = parseInt(img.getAttribute('data-lightbox'));
+      openLightbox(index);
+    });
+  });
+</script>

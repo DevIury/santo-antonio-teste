@@ -1,0 +1,16 @@
+---
+export interface Stat { value: string; label: string; }
+
+export interface Props { stats: Stat[]; }
+
+const { stats } = Astro.props;
+---
+
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+  {stats.map(({ value, label }) => (
+    <div class="text-center bg-bg-light rounded-[20px] md:rounded-[24px] py-6 md:py-10 px-5 md:px-6">
+      <strong class="block text-2xl md:text-[2.5rem] text-primary font-extrabold">{value}</strong>
+      <span class="text-[0.75rem] md:text-[0.9375rem] text-text">{label}</span>
+    </div>
+  ))}
+</div>

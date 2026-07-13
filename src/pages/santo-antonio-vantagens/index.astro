@@ -1,0 +1,175 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+
+const beneficios = [
+  {
+    titulo: 'Descontos no Hospital',
+    descricao: 'Descontos em todos os atendimentos médicos e hospitalares, eletivos ou urgência, incluindo consultas, diagnósticos, terapias, internações e cirurgias.',
+    icon: '<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0115.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 013 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 00-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 01-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 003 15h-.75M15 10.5a3 3 0 11-6 0 3 3 0 016 0zm3 0h.008v.008H18V10.5zm-12 0h.008v.008H6V10.5z"/></svg>'
+  },
+  {
+    titulo: 'Clínicas Externas',
+    descricao: 'Descontos em clínicas parceiras de fisioterapia, nutrição, fonoaudiologia, psicoterapia, farmácias, academias e comércio em geral.',
+    icon: '<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 21v-7.5a.75.75 0 01.75-.75h3a.75.75 0 01.75.75V21m-4.5 0H2.36m11.14 0H18m0 0h3.64m-1.39 0V9.349m-16.5 11.65V9.35m0 0a3.001 3.001 0 003.75-.615A2.993 2.993 0 009.75 9.75c.896 0 1.7-.393 2.25-1.016a2.993 2.993 0 002.25 1.016c.896 0 1.7-.393 2.25-1.016a3.001 3.001 0 003.75.614m-16.5 0a3.004 3.004 0 01-.621-4.72L4.318 3.44A1.5 1.5 0 015.378 3h13.243a1.5 1.5 0 011.06.44l1.19 1.189a3 3 0 01-.621 4.72m-13.5 8.65h3.75a.75.75 0 00.75-.75V13.5a.75.75 0 00-.75-.75H6.75a.75.75 0 00-.75.75v3.75c0 .415.336.75.75.75z"/></svg>'
+  },
+  {
+    titulo: 'Doação Voluntária',
+    descricao: 'A doação é recolhida mensalmente de acordo com a modalidade escolhida, não caracterizando mensalidade. Contribuição voluntária.',
+    icon: '<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/></svg>'
+  },
+  {
+    titulo: 'Benefício Contínuo',
+    descricao: 'Os descontos são oferecidos enquanto o doador mantiver suas doações mensais ativas. Transparência total no programa.',
+    icon: '<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>'
+  }
+];
+
+const especialidades = [
+  'Alergologia', 'Cardiologia', 'Dermatologia', 'Endocrinologia',
+  'Gastroenterologia', 'Ginecologia', 'Hematologia', 'Nefrologia',
+  'Neurologia', 'Oftalmologia', 'Ortopedia', 'Otorrinolaringologia',
+  'Pediatria', 'Pneumologia', 'Urologia'
+];
+
+const exames = [
+  'Angiografia', 'Arcos Dentários', 'Audiometria', 'Biópsia',
+  'Colonoscopia', 'Densitometria Óssea', 'Ecocardiograma', 'Eletrocardiograma',
+  'Eletroencefalograma', 'Endoscopia', 'Laparoscopia', 'Mamografia',
+  'Ressonância Magnética', 'Tomografia', 'Ultrassom'
+];
+
+const clinicas = [
+  'Fisioterapia', 'Nutrição', 'Fonoaudiologia', 'Psicoterapia',
+  'Farmácias parceiras', 'Academias parceiras', 'Comércio em geral'
+];
+---
+
+<BaseLayout
+  title="Santo Antônio + Vantagens"
+  description="Programa de doações Santo Antônio Mais Vantagens — descontos exclusivos para doadores no Hospital Santo Antônio de Curvelo/MG."
+  currentPath="/santo-antonio-vantagens"
+>
+
+  <PageHeader
+    title="Santo Antônio + Vantagens"
+    subtitle="Programa de doações com vantagens exclusivas para quem contribui com o Hospital"
+    badge="Programa de Vantagens"
+    badgeIcon='<svg class="w-4 h-4 md:w-5 md:h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 11.25v8.25a1.5 1.5 0 01-1.5 1.5H5.25a1.5 1.5 0 01-1.5-1.5v-8.25M12 4.875A2.625 2.625 0 109.375 7.5H12m0-2.625V7.5m0-2.625A2.625 2.625 0 1114.625 7.5H12m0 0V21m-8.625-9.75h18c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125h-18c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z"/></svg>'
+  />
+
+  <section class="py-12 md:py-20">
+    <div class="max-w-site mx-auto px-6">
+      <div class="max-w-[800px] mx-auto text-center mb-10 md:mb-16">
+        <span class="inline-block text-xs md:text-sm font-semibold text-primary tracking-[2px] uppercase mb-3 md:mb-4">O Programa</span>
+        <h2 class="text-[24px] md:text-[2rem] lg:text-[2.5rem] text-heading font-extrabold mb-4 md:mb-6">Captando recursos para cuidar de você</h2>
+        <p class="text-[0.9375rem] md:text-[1.0625rem] leading-relaxed text-text/80">
+          O programa de doações Santo Antônio Mais Vantagens é uma novidade do Hospital Santo Antônio, que tem por objetivo captar recursos financeiros para o Hospital através de recebimentos de doações de pessoas físicas, concedendo, em contrapartida, vantagens de descontos nos atendimentos de caráter particular, exclusivamente no Hospital Santo Antônio.
+        </p>
+        <p class="text-[0.9375rem] md:text-[1.0625rem] leading-relaxed text-text/80 mt-1 md:mt-4">
+          O programa não consiste em plano de saúde, estando portanto desvinculado das normas da Agência Nacional de Saúde Suplementar — ANS.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 md:gap-8 mb-10 md:mb-16">
+        {beneficios.map((b) => (
+          <div class="group bg-white rounded-card border border-border/50 p-6 md:p-8 transition-all duration-300 hover:shadow-[0_8px_30px_rgba(21,130,146,0.08)] hover:border-primary/20 hover:-translate-y-1">
+            <div class="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary mb-4 md:mb-5 group-hover:bg-primary group-hover:text-white transition-colors duration-300">
+              <Fragment set:html={b.icon} />
+            </div>
+            <h3 class="text-[1.0625rem] md:text-[1.125rem] font-bold text-heading mb-2">{b.titulo}</h3>
+            <p class="text-[0.875rem] md:text-[0.9375rem] leading-relaxed text-text/70">{b.descricao}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="/pre-cadastro-individual" class="inline-flex items-center justify-center gap-2 py-3 px-8 md:py-[14px] md:px-8 rounded-pill font-bold uppercase text-[0.8125rem] md:text-[0.9375rem] bg-primary !text-white transition-colors hover:bg-primary-hover hover:text-white">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/></svg>
+          Pré-Cadastro Individual
+        </a>
+        <a href="/pre-cadastro-familiar" class="inline-flex items-center justify-center gap-2 py-3 px-8 md:py-[14px] md:px-8 rounded-pill font-bold uppercase text-[0.8125rem] md:text-[0.9375rem] bg-white text-primary border-2 border-primary transition-colors hover:bg-primary hover:!text-white">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z"/></svg>
+          Pré-Cadastro Familiar
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-12 md:py-20 bg-bg-light">
+    <div class="max-w-site mx-auto px-6">
+      <div class="text-center mb-10 md:mb-10">
+        <span class="inline-block text-xs md:text-sm font-semibold text-primary tracking-[2px] uppercase mb-3 md:mb-4">Especialidades</span>
+        <h2 class="text-[24px] md:text-[2rem] lg:text-[2.5rem] text-heading font-extrabold mb-2 md:mb-4">Consultas para doadores</h2>
+        <p class="text-[0.9375rem] md:text-[1.0625rem] text-text/70 max-w-[600px] mx-auto">Consultas somente eletivas (agendadas), de acordo com a disponibilidade de agenda.</p>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 md:gap-4">
+        {especialidades.map((esp) => (
+          <div class="bg-white rounded-card border border-border/50 py-3 px-6 text-center text-[0.8125rem] md:text-[0.875rem] font-medium text-heading transition-all duration-200 hover:border-primary/30 hover:shadow-sm">
+            {esp}
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-12 md:py-20">
+    <div class="max-w-site mx-auto px-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+        <div>
+          <span class="inline-block text-xs md:text-sm font-semibold text-primary tracking-[2px] uppercase mb-3 md:mb-4">Diagnósticos</span>
+          <h2 class="text-[24px] md:text-[2rem] text-heading font-extrabold mb-2 md:mb-4">Exames no hospital</h2>
+          <p class="text-[0.9375rem] md:text-[1.0625rem] text-text/70 mb-6 md:mb-8">A maioria dos exames precisa ser agendada com antecedência.</p>
+          <div class="flex flex-wrap gap-2 md:gap-3">
+            {exames.map((exame) => (
+              <span class="inline-block bg-primary/5 text-primary text-[0.75rem] md:text-[0.8125rem] font-medium rounded-full py-1.5 px-3 md:px-6">
+                {exame}
+              </span>
+            ))}
+          </div>
+        </div>
+        <div>
+          <span class="inline-block text-xs md:text-sm font-semibold text-primary tracking-[2px] uppercase mb-3 md:mb-4">Parceiros</span>
+          <h2 class="text-[24px] md:text-[2rem] text-heading font-extrabold mb-2 md:mb-4">Clínicas externas</h2>
+          <p class="text-[0.9375rem] md:text-[1.0625rem] text-text/70 mb-6 md:mb-8">Atendimento a doadores em clínicas parceiras com desconto.</p>
+          <div class="space-y-3">
+            {clinicas.map((clinica) => (
+              <div class="flex items-center gap-3 bg-white rounded-card border border-border/50 py-3 px-6 transition-all duration-200 hover:border-primary/30 hover:shadow-sm">
+                <span class="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
+                  <svg class="w-4 h-4 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+                </span>
+                <span class="text-[0.875rem] md:text-[0.9375rem] font-medium text-heading">{clinica}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-12 md:py-20 bg-bg-light">
+    <div class="max-w-site mx-auto px-6">
+      <div class="relative overflow-hidden bg-gradient-to-br from-primary to-primary-hover rounded-card p-8 sm:p-8 md:p-20 text-center">
+        <div class="absolute inset-0 opacity-10">
+          <div class="absolute top-0 right-0 w-[200px] md:w-[300px] h-[200px] md:h-[300px] rounded-full bg-white -translate-y-1/2 translate-x-1/4"></div>
+          <div class="absolute bottom-0 left-0 w-[150px] md:w-[250px] h-[150px] md:h-[250px] rounded-full bg-white translate-y-1/2 -translate-x-1/4"></div>
+        </div>
+        <div class="relative z-10">
+          <div class="w-14 h-14 md:w-16 md:h-16 bg-white/15 rounded-full flex items-center justify-center mx-auto mb-4 md:mb-6">
+            <svg class="w-7 h-7 md:w-8 md:h-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/></svg>
+          </div>
+          <h2 class="text-[20px] sm:text-[24px] md:text-[28px] lg:text-[32px] font-extrabold text-white mb-2 md:mb-4">Faça parte do programa</h2>
+          <p class="text-white/80 text-sm md:text-base lg:text-lg mb-6 md:mb-8 max-w-[500px] mx-auto">Cadastre-se agora e comece a receber descontos exclusivos nos atendimentos do Hospital Santo Antônio.</p>
+          <div class="flex flex-col sm:flex-row gap-3 md:gap-4 justify-center">
+            <a href="/pre-cadastro-individual" class="inline-block py-3 px-6 md:py-[14px] md:px-8 rounded-pill font-bold uppercase text-[0.8125rem] md:text-[0.9375rem] bg-white text-primary transition-colors hover:bg-accent hover:text-primary-hover">Pré-Cadastro Individual</a>
+            <a href="/pre-cadastro-familiar" class="inline-flex items-center justify-center gap-2 py-3 px-6 md:py-[14px] md:px-8 rounded-pill font-bold uppercase text-[0.8125rem] md:text-[0.9375rem] !text-white bg-white/15 border-2 border-white/30 transition-colors hover:bg-white/25 hover:border-white/50">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z"/></svg>
+              Pré-Cadastro Familiar
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</BaseLayout>

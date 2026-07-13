@@ -1,0 +1,27 @@
+---
+export interface Props {
+  title: string;
+  subtitle?: string;
+  badge?: string;
+  badgeIcon?: string;
+}
+
+const { title, subtitle, badge, badgeIcon } = Astro.props;
+---
+
+<section class="relative overflow-hidden bg-gradient-to-br from-primary to-primary-hover py-16 md:py-20 text-center">
+  <div class="absolute inset-0 opacity-10">
+    <div class="absolute top-0 right-0 w-[300px] md:w-[500px] h-[300px] md:h-[500px] rounded-full bg-white -translate-y-1/2 translate-x-1/4"></div>
+    <div class="absolute bottom-0 left-0 w-[200px] md:w-[300px] h-[200px] md:h-[300px] rounded-full bg-white translate-y-1/2 -translate-x-1/4"></div>
+  </div>
+  <div class="max-w-site mx-auto px-6 relative z-10">
+    {badge && (
+      <div class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-sm rounded-full px-5 py-2 mb-4 md:mb-6">
+        {badgeIcon && <Fragment set:html={badgeIcon} />}
+        <span class="text-[0.75rem] md:text-[0.875rem] font-semibold text-white uppercase tracking-wider">{badge}</span>
+      </div>
+    )}
+    <h1 class="text-[28px] sm:text-[36px] md:text-[42px] lg:text-[50px] font-extrabold text-white mb-2 md:mb-4 leading-tight">{title}</h1>
+    {subtitle && <p class="text-white/80 text-base md:text-lg lg:text-xl max-w-[600px] mx-auto">{subtitle}</p>}
+  </div>
+</section>

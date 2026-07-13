@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroSection from '../components/HeroSection.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import CTASection from '../components/CTASection.astro';
+import { getCollection } from 'astro:content';
+
+const pilares = await getCollection('instituicao');
+
+const icons: Record<string, string> = {
+  missao: '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>',
+  visao: '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>',
+  valores: '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>',
+};
+---
+
+<BaseLayout title="Home" description="Há mais de 150 anos cuidando de você. Hospital Santo Antônio - Curvelo/MG" currentPath="/">
+  <HeroSection />
+
+  <section class="py-12 md:py-20">
+    <div class="max-w-site mx-auto px-6">
+      <div class="text-center mb-8 md:mb-[60px]">
+        <h2 class="text-[24px] md:text-[30px] lg:text-[35px] mb-2 font-bold text-heading">Nossos Pilares</h2>
+        <p class="text-base md:text-lg text-text">Missão, Visão e Valores que guiam nossa instituição</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 lg:gap-10">
+        {pilares.map((pilar) => (
+          <ServiceCard
+            title={pilar.data.title}
+            description={pilar.data.description}
+            icon={icons[pilar.id]}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CTASection />
+</BaseLayout>

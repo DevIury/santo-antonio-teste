@@ -1,0 +1,15 @@
+{
+  "name": "Hospital Santo Antônio",
+  "short_name": "HSA",
+  "description": "Mais de 150 anos cuidando da comunidade curveloana com excelência, acolhimento e tecnologia de ponta.",
+  "icons": [
+    { "src": "/favicon-16x16.png", "sizes": "16x16", "type": "image/png" },
+    { "src": "/favicon-32x32.png", "sizes": "32x32", "type": "image/png" },
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ],
+  "theme_color": "#158292",
+  "background_color": "#ffffff",
+  "display": "standalone",
+  "lang": "pt-BR",
+  "start_url": "/"
+}

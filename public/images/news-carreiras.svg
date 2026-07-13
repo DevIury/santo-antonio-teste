@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#158292"/>
+      <stop offset="100%" style="stop-color:#065462"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="980" cy="120" r="160" fill="white" opacity="0.05"/>
+  <circle cx="180" cy="520" r="140" fill="white" opacity="0.05"/>
+  <g transform="translate(600,280) translate(-60,-60)" opacity="0.9">
+    <circle cx="60" cy="35" r="25" fill="none" stroke="white" stroke-width="4"/>
+    <path d="M25 95 C25 70 40 60 60 60 C80 60 95 70 95 95" fill="none" stroke="white" stroke-width="4" stroke-linecap="round"/>
+    <path d="M105 55 L120 40 M105 75 L125 75 M105 95 L120 110" stroke="white" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <text x="600" y="440" text-anchor="middle" font-family="system-ui,sans-serif" font-size="28" font-weight="700" fill="white" opacity="0.8">Hospital Santo Antônio</text>
+</svg>

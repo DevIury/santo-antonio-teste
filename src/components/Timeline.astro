@@ -1,0 +1,38 @@
+---
+export interface TimelineEvent {
+  year: string;
+  title: string;
+  description: string;
+}
+
+export interface Props {
+  events: TimelineEvent[];
+}
+
+const { events } = Astro.props;
+---
+
+<section class="py-12 md:py-20">
+  <div class="max-w-site mx-auto px-6">
+    <div class="text-center mb-8 md:mb-10">
+      <span class="inline-block text-xs md:text-sm font-semibold text-primary tracking-[2px] uppercase mb-3 md:mb-4">Nossa Trajetória</span>
+      <h2 class="text-[24px] md:text-[2rem] lg:text-[2.5rem] text-heading font-extrabold">Mais de 150 anos de história</h2>
+    </div>
+
+    <div class="relative max-w-[800px] mx-auto">
+      <div class="absolute left-[20px] md:left-1/2 top-0 bottom-0 w-0.5 bg-primary/20 md:-translate-x-1/2"></div>
+
+      {events.map(({ year, title, description }, index) => (
+        <div class={`relative flex items-start mb-6 md:mb-8 last:mb-0 pl-12 md:pl-0 ${index % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'}`}>
+          <div class={`w-full md:w-1/2 ${index % 2 === 0 ? 'md:pr-12 md:text-right' : 'md:pl-12 md:text-left'}`}>
+            <span class="inline-block text-[0.75rem] md:text-sm font-bold text-primary bg-primary/10 px-2 md:px-3 py-0.5 md:py-1 rounded-full mb-2 md:mb-4">{year}</span>
+            <h3 class="text-base md:text-xl text-heading font-bold mb-2 md:mb-4">{title}</h3>
+            <p class="text-[0.8125rem] md:text-base text-text leading-relaxed">{description}</p>
+          </div>
+
+          <div class="absolute left-[20px] md:left-1/2 -translate-x-1/2 w-3 h-3 md:w-4 md:h-4 bg-primary rounded-full border-3 md:border-4 border-white shadow-[0_0_0_2px_rgba(21,130,146,0.2)] md:shadow-[0_0_0_3px_rgba(21,130,146,0.2)]"></div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

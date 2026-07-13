@@ -1,0 +1,156 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+
+const vagas = [
+  {
+    cargo: 'Terapeuta Ocupacional',
+    tipo: 'Tempo Integral',
+    descricao: 'Atendimento a pacientes em regime de internação e ambulatorial, com foco em reabilitação funcional e atividades de vida diária.',
+    status: 'Aberta',
+    prazo: '20/08/2025'
+  },
+  {
+    cargo: 'Enfermeiro(a)',
+    tipo: 'Plantão',
+    descricao: 'Assistência de enfermagem em unidades hospitalares, incluindo administração de medicamentos e monitoramento de pacientes.',
+    status: 'Aberta',
+    prazo: null
+  },
+  {
+    cargo: 'Técnico(a) de Enfermagem',
+    tipo: 'Plantão',
+    descricao: 'Cuidados básicos de enfermagem, banho, alimentação e acompanhamento de pacientes internados.',
+    status: 'Aberta',
+    prazo: null
+  },
+  {
+    cargo: 'Auxiliar de Serviços Gerais',
+    tipo: 'Manhã/Noite',
+    descricao: 'Limpeza e higiene de áreas hospitalares, garantindo ambientes seguros e higienizados.',
+    status: 'Aberta',
+    prazo: null
+  }
+];
+---
+
+<BaseLayout
+  title="Trabalhe Conosco"
+  description="Venha fazer parte da equipe do Hospital Santo Antônio de Curvelo/MG."
+  currentPath="/trabalhe-conosco"
+>
+
+  <PageHeader
+    title="Trabalhe Conosco"
+    subtitle="Faça parte da nossa equipe e contribua com a saúde da comunidade"
+    badge="Carreiras"
+    badgeIcon='<svg class="w-4 h-4 md:w-5 md:h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 14.15v4.25c0 1.094-.787 2.036-1.872 2.18-2.087.277-4.216.42-6.378.42s-4.291-.143-6.378-.42c-1.085-.144-1.872-1.086-1.872-2.18v-4.25m16.5 0a2.18 2.18 0 00.75-1.661V8.706c0-1.081-.768-2.015-1.837-2.175a48.114 48.114 0 00-3.413-.387m4.5 8.006c-.194.165-.42.295-.673.38A23.978 23.978 0 0112 15.75c-2.648 0-5.195-.429-7.577-1.22a2.016 2.016 0 01-.673-.38m0 0A2.18 2.18 0 013 12.489V8.706c0-1.081.768-2.015 1.837-2.175a48.111 48.111 0 013.413-.387m7.5 0V5.25A2.25 2.25 0 0013.5 3h-3a2.25 2.25 0 00-2.25 2.25v.894m7.5 0a48.667 48.667 0 00-7.5 0M12 12.75h.008v.008H12v-.008z"/></svg>'
+  />
+
+  <section class="py-12 md:py-20">
+    <div class="max-w-[800px] mx-auto px-6">
+
+      <div class="text-center mb-10 md:mb-10">
+        <div class="w-20 h-20 md:w-24 md:h-24 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-6 md:mb-8">
+          <svg class="w-10 h-10 md:w-12 md:h-12 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 14.15v4.25c0 1.094-.787 2.036-1.872 2.18-2.087.277-4.216.42-6.378.42s-4.291-.143-6.378-.42c-1.085-.144-1.872-1.086-1.872-2.18v-4.25m16.5 0a2.18 2.18 0 00.75-1.661V8.706c0-1.081-.768-2.015-1.837-2.175a48.114 48.114 0 00-3.413-.387m4.5 8.006c-.194.165-.42.295-.673.38A23.978 23.978 0 0112 15.75c-2.648 0-5.195-.429-7.577-1.22a2.016 2.016 0 01-.673-.38m0 0A2.18 2.18 0 013 12.489V8.706c0-1.081.768-2.015 1.837-2.175a48.111 48.111 0 013.413-.387m7.5 0V5.25A2.25 2.25 0 0013.5 3h-3a2.25 2.25 0 00-2.25 2.25v.894m7.5 0a48.667 48.667 0 00-7.5 0M12 12.75h.008v.008H12v-.008z"/></svg>
+        </div>
+        <h2 class="text-[24px] md:text-[2rem] lg:text-[2.5rem] text-heading font-extrabold mb-4 md:mb-4">Venha fazer parte da nossa equipe!</h2>
+        <p class="text-[0.9375rem] md:text-[1.0625rem] leading-relaxed text-text/80 max-w-[600px] mx-auto">
+          O Hospital Santo Antônio está sempre em busca de profissionais comprometidos e talentosos. Confira as vagas disponíveis e envie seu currículo.
+        </p>
+      </div>
+
+      <div class="space-y-4 md:space-y-5 mb-10 md:mb-10">
+        {vagas.map((vaga) => (
+          <div class="group bg-white rounded-card border border-border/50 p-6 transition-all duration-300 hover:shadow-[0_8px_30px_rgba(21,130,146,0.08)] hover:border-primary/20">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
+              <div>
+                <h3 class="text-[1.0625rem] md:text-[1.125rem] font-bold text-heading">{vaga.cargo}</h3>
+                <span class="text-[0.8125rem] text-primary font-medium">{vaga.tipo}</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="inline-flex items-center gap-1.5 bg-green-50 text-green-700 text-[0.75rem] font-semibold rounded-full py-1 px-3">
+                  <span class="w-1.5 h-1.5 rounded-full bg-green-500"></span>
+                  {vaga.status}
+                </span>
+                {vaga.prazo && (
+                  <span class="text-[0.75rem] text-text/50">Prazo: {vaga.prazo}</span>
+                )}
+              </div>
+            </div>
+            <p class="text-[0.875rem] md:text-[0.9375rem] text-text/70 leading-relaxed">{vaga.descricao}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="bg-primary/5 border border-primary/10 rounded-card p-6 mb-10 md:mb-10">
+        <div class="flex items-start gap-3">
+          <span class="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center shrink-0 mt-0.5">
+            <svg class="w-4 h-4 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg>
+          </span>
+          <div>
+            <h3 class="text-[0.9375rem] font-bold text-heading mb-2">Enviar currículo</h3>
+            <p class="text-[0.8125rem] md:text-[0.875rem] leading-relaxed text-text/70">
+              Envie seu currículo para: <a href="mailto:administracao@hospitalsantoantonio.org.br" class="font-semibold text-primary hover:text-primary-hover underline decoration-primary/30 hover:decoration-primary">administracao@hospitalsantoantonio.org.br</a>
+            </p>
+            <p class="text-[0.8125rem] text-text/50 mt-1">Coloque o nome da vaga no assunto do e-mail.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="space-y-4">
+        <h3 class="text-[1.0625rem] font-bold text-heading">Por que trabalhar no HSA?</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="flex items-center gap-3 bg-white rounded-card border border-border/50 py-3 px-6">
+            <span class="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/></svg>
+            </span>
+            <span class="text-[0.875rem] font-medium text-heading">Missão social</span>
+          </div>
+          <div class="flex items-center gap-3 bg-white rounded-card border border-border/50 py-3 px-6">
+            <span class="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342M6.75 15a.75.75 0 100-1.5.75.75 0 000 1.5zm0 0v-3.675A55.378 55.378 0 0112 8.443m-7.007 11.55A5.981 5.981 0 006.75 15.75v-1.5"/></svg>
+            </span>
+            <span class="text-[0.875rem] font-medium text-heading">150+ anos de história</span>
+          </div>
+          <div class="flex items-center gap-3 bg-white rounded-card border border-border/50 py-3 px-6">
+            <span class="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z"/></svg>
+            </span>
+            <span class="text-[0.875rem] font-medium text-heading">Equipe multidisciplinar</span>
+          </div>
+          <div class="flex items-center gap-3 bg-white rounded-card border border-border/50 py-3 px-6">
+            <span class="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
+            </span>
+            <span class="text-[0.875rem] font-medium text-heading">Referência regional</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="py-12 md:py-20 bg-bg-light">
+    <div class="max-w-site mx-auto px-6">
+      <div class="relative overflow-hidden bg-gradient-to-br from-primary to-primary-hover rounded-card p-8 sm:p-8 md:p-20 text-center">
+        <div class="absolute inset-0 opacity-10">
+          <div class="absolute top-0 right-0 w-[200px] md:w-[300px] h-[200px] md:h-[300px] rounded-full bg-white -translate-y-1/2 translate-x-1/4"></div>
+          <div class="absolute bottom-0 left-0 w-[150px] md:w-[250px] h-[150px] md:h-[250px] rounded-full bg-white translate-y-1/2 -translate-x-1/4"></div>
+        </div>
+        <div class="relative z-10">
+          <div class="w-14 h-14 md:w-16 md:h-16 bg-white/15 rounded-full flex items-center justify-center mx-auto mb-4 md:mb-4">
+            <svg class="w-7 h-7 md:w-8 md:h-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg>
+          </div>
+          <h2 class="text-[20px] sm:text-[24px] md:text-[28px] lg:text-[32px] font-extrabold text-white mb-2 md:mb-4">Não encontrou a vaga ideal?</h2>
+          <p class="text-white/80 text-sm md:text-base lg:text-lg mb-6 md:mb-8 max-w-[500px] mx-auto">Envie seu currículo para nosso e-mail e entraremos em contato quando surgir uma oportunidade.</p>
+          <a href="mailto:administracao@hospitalsantoantonio.org.br" class="inline-flex items-center gap-2 py-3 px-8 md:py-[14px] md:px-8 rounded-pill font-bold uppercase text-[0.8125rem] md:text-[0.9375rem] bg-white text-primary transition-colors hover:bg-accent hover:text-primary-hover">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg>
+            Enviar Currículo
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</BaseLayout>

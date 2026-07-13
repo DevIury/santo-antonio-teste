@@ -1,0 +1,17 @@
+[
+  {
+    "id": "missao",
+    "title": "Missão",
+    "description": "Oferecer serviços em saúde com segurança, responsabilidade social e ética de forma sustentável pautados na humanização e na valorização da vida."
+  },
+  {
+    "id": "visao",
+    "title": "Visão",
+    "description": "Ser reconhecida como instituição médico-hospitalar de alta complexidade comprometida com assistência humanizada e responsabilidade social na região."
+  },
+  {
+    "id": "valores",
+    "title": "Valores",
+    "description": "Satisfação dos clientes, Excelência, Humanização, Eficiência e foco em Resultados."
+  }
+]

@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Página não encontrada" description="A página que você procura não foi encontrada no site do Hospital Santo Antônio.">
+  <section class="py-12 md:py-20 px-6">
+    <div class="max-w-site mx-auto text-center">
+      <div class="relative inline-block mb-6 md:mb-8">
+        <span class="text-[100px] sm:text-[140px] md:text-[180px] font-extrabold text-primary/10 leading-none select-none">404</span>
+        <div class="absolute inset-0 flex items-center justify-center">
+          <svg class="w-16 h-16 md:w-20 md:h-20 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/></svg>
+        </div>
+      </div>
+      <h1 class="text-[24px] sm:text-[28px] md:text-[32px] font-extrabold text-heading mb-4">Página não encontrada</h1>
+      <p class="text-text/70 text-sm md:text-base lg:text-lg mb-8 md:mb-10 max-w-[480px] mx-auto">A página que você procura pode ter sido movida ou não existe mais. Que tal voltar para a página inicial?</p>
+      <div class="flex flex-col sm:flex-row gap-3 md:gap-4 justify-center">
+        <a href="/" class="inline-flex items-center justify-center gap-2 py-3 px-6 md:px-8 rounded-pill font-bold uppercase text-[0.875rem] md:text-[0.9375rem] bg-primary !text-white transition-colors hover:bg-primary-hover hover:text-white">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"/></svg>
+          Voltar para o Home
+        </a>
+        <a href="/contato" class="inline-flex items-center justify-center gap-2 py-3 px-6 md:px-8 rounded-pill font-bold uppercase text-[0.875rem] md:text-[0.9375rem] border-2 border-primary text-primary transition-colors hover:bg-primary hover:!text-white">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg>
+          Fale conosco
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
